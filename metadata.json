@@ -1,0 +1,6 @@
+{
+  "name": "Demo Resto — Good Food. Great Moments.",
+  "description": "Premium fictional restaurant and café showcase website featuring artisanal menu browsing, interactive gallery lightbox, ambience highlights, location preview, and demo contact forms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
