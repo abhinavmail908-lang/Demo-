@@ -55,8 +55,7 @@ export function Header({
           aria-label={`${RESTAURANT_CONFIG.brand.name} — Home`}
           className="rounded-md focus-visible:outline-[#E8B85B]"
         >
-          <BrandLogo compact className="lg:hidden" />
-          <BrandLogo className="hidden lg:inline-flex" />
+          <BrandLogo />
         </a>
 
         {/* Zone 2: Desktop Single-Line Navigation */}

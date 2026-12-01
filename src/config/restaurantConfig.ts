@@ -1,3 +1,10 @@
+import heroDemoRestoImg from '../assets/images/hero_demo_resto_1796128287954.jpg';
+import aboutDemoRestoImg from '../assets/images/about_demo_resto_1796128288429.jpg';
+import dishAlfredoPastaImg from '../assets/images/dish_alfredo_pasta_1796128289538.jpg';
+import dishMargheritaPizzaImg from '../assets/images/dish_margherita_pizza_1796128290571.jpg';
+import dishCrispyBurgerImg from '../assets/images/dish_crispy_burger_1796128291452.jpg';
+import dishChocolateBrownieImg from '../assets/images/dish_chocolate_brownie_1796128292319.jpg';
+
 export type MenuCategory =
   | 'All'
   | 'Starters'
@@ -96,7 +103,7 @@ export const RESTAURANT_CONFIG = {
     description: 'Delicious food, beautiful ambience and unforgettable moments.',
     primaryCta: 'Explore Our Menu',
     secondaryCta: 'Discover Our Restaurant',
-    backgroundImage: '/src/assets/images/hero_demo_resto_1796128287954.jpg',
+    backgroundImage: heroDemoRestoImg,
     backgroundAlt:
       'Warm evening interior of Demo Resto featuring golden pendant lighting, walnut dining tables, and candlelit seating',
   },
@@ -138,7 +145,7 @@ export const RESTAURANT_CONFIG = {
       'Whether you are stopping by for a chilled mid-afternoon coffee or gathering over a candlelit family dinner, every detail—from the warm walnut tables to the soft golden lighting—is designed to make you feel right at home. (Fictional demo story for showcase purposes.)',
     ],
     ctaLabel: 'Discover Our Story',
-    image: '/src/assets/images/about_demo_resto_1796128288429.jpg',
+    image: aboutDemoRestoImg,
     imageAlt:
       'Warmly lit oak dining table at Demo Resto arranged with stoneware dishes, brass cutlery, and glassware',
     decorativeCaption: 'Fictional Culinary Concept · Restaurant & Café',
@@ -183,7 +190,7 @@ export const RESTAURANT_CONFIG = {
       prepTime: '18 mins (Demo)',
       dietary: 'Vegetarian',
       servingNote: 'Served warm in stoneware bowl · Fictional demo menu item',
-      image: '/src/assets/images/dish_alfredo_pasta_1796128289538.jpg',
+      image: dishAlfredoPastaImg,
       featured: true,
       isDemo: true,
     },
@@ -201,7 +208,7 @@ export const RESTAURANT_CONFIG = {
       prepTime: '15 mins (Demo)',
       dietary: 'Vegetarian',
       servingNote: '10-inch hand-stretched pie · Fictional demo menu item',
-      image: '/src/assets/images/dish_margherita_pizza_1796128290571.jpg',
+      image: dishMargheritaPizzaImg,
       featured: true,
       isDemo: true,
     },
@@ -219,7 +226,7 @@ export const RESTAURANT_CONFIG = {
       prepTime: '14 mins (Demo)',
       dietary: 'Vegetarian',
       servingNote: 'Served with seasoned fries · Fictional demo menu item',
-      image: '/src/assets/images/dish_crispy_burger_1796128291452.jpg',
+      image: dishCrispyBurgerImg,
       featured: true,
       isDemo: true,
     },
@@ -237,7 +244,7 @@ export const RESTAURANT_CONFIG = {
       prepTime: '10 mins (Demo)',
       dietary: 'Vegetarian',
       servingNote: 'Served warm · Fictional demo menu item',
-      image: '/src/assets/images/dish_chocolate_brownie_1796128292319.jpg',
+      image: dishChocolateBrownieImg,
       featured: true,
       isDemo: true,
     },
@@ -319,7 +326,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Evening Dining Hall',
       category: 'Ambience',
       caption: 'Golden pendant lamps and candlelit walnut tables set a serene dining mood.',
-      image: '/src/assets/images/hero_demo_resto_1796128287954.jpg',
+      image: heroDemoRestoImg,
       alt: 'Demo Resto main dining room illuminated by warm golden pendant lamps',
       spanClass: 'md:col-span-2 md:row-span-2',
     },
@@ -328,7 +335,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Wood-Fired Margherita',
       category: 'Culinary',
       caption: 'Blistered artisanal sourdough crust topped with fresh basil and melted mozzarella.',
-      image: '/src/assets/images/dish_margherita_pizza_1796128290571.jpg',
+      image: dishMargheritaPizzaImg,
       alt: 'Classic Margherita Pizza served on a dark wood board',
     },
     {
@@ -336,7 +343,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Velvety Alfredo Bowl',
       category: 'Culinary',
       caption: 'Silky fettuccine finished with shaved aged parmesan and cracked black pepper.',
-      image: '/src/assets/images/dish_alfredo_pasta_1796128289538.jpg',
+      image: dishAlfredoPastaImg,
       alt: 'Creamy Alfredo Pasta plated in a dark ceramic bowl',
     },
     {
@@ -344,7 +351,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Table for Two',
       category: 'Dining',
       caption: 'Warm oak textures, handcrafted stoneware, and unhurried evening conversations.',
-      image: '/src/assets/images/about_demo_resto_1796128288429.jpg',
+      image: aboutDemoRestoImg,
       alt: 'Intimate oak dining table set with artisanal dishes and brass cutlery',
       spanClass: 'md:col-span-2',
     },
@@ -353,7 +360,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Café Brioche Burger',
       category: 'Culinary',
       caption: 'Crispy herb-spiced vegetable burger paired with seasoned golden fries.',
-      image: '/src/assets/images/dish_crispy_burger_1796128291452.jpg',
+      image: dishCrispyBurgerImg,
       alt: 'Crispy Veg Burger on toasted brioche bun with golden fries',
     },
     {
@@ -361,7 +368,7 @@ export const RESTAURANT_CONFIG = {
       title: 'Warm Chocolate Brownie',
       category: 'Desserts',
       caption: 'Dark fudgy brownie crowned with melting vanilla bean scoop and ganache.',
-      image: '/src/assets/images/dish_chocolate_brownie_1796128292319.jpg',
+      image: dishChocolateBrownieImg,
       alt: 'Warm chocolate brownie topped with vanilla ice cream and chocolate drizzle',
     },
   ] as GalleryItem[],

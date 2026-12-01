@@ -2,22 +2,19 @@ import { RESTAURANT_CONFIG } from '../config/restaurantConfig';
 
 interface BrandLogoProps {
   className?: string;
-  compact?: boolean;
 }
 
-export function BrandLogo({ className = '', compact = false }: BrandLogoProps) {
+export function BrandLogo({ className = '' }: BrandLogoProps) {
   return (
     <span
       className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none ${className}`}
     >
       <svg
-        width={compact ? 28 : 32}
-        height={compact ? 28 : 32}
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="w-7 h-7 lg:w-8 lg:h-8 shrink-0"
       >
         <rect
           x="1"
@@ -57,11 +54,7 @@ export function BrandLogo({ className = '', compact = false }: BrandLogoProps) {
           strokeLinecap="round"
         />
       </svg>
-      <span
-        className={`font-serif font-semibold tracking-tight text-[#FFF8F2] ${
-          compact ? 'text-lg' : 'text-xl'
-        }`}
-      >
+      <span className="font-serif font-semibold tracking-tight text-[#FFF8F2] text-lg lg:text-xl">
         {RESTAURANT_CONFIG.brand.name}
       </span>
     </span>
