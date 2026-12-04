@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Lock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import {
   RESTAURANT_CONFIG,
   type SocialLinkItem,
@@ -11,7 +11,6 @@ import { BrandLogo } from './BrandLogo';
 interface FooterProps {
   onSelectCategory: (category: string) => void;
   onOpenOrderModal: () => void;
-  onOpenAdmin: () => void;
 }
 
 function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
@@ -72,7 +71,6 @@ function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
 export function Footer({
   onSelectCategory,
   onOpenOrderModal,
-  onOpenAdmin,
 }: FooterProps) {
   const { isCushion } = useUIStyle();
   const { publicData } = useRestaurantData();
@@ -105,7 +103,7 @@ export function Footer({
       return;
     }
     setSocialNotice(
-      `${social.label} link can be added anytime inside the Owner Admin Panel → Restaurant Info.`
+      `Follow ${publicData.name} on ${social.label} — official social profile coming soon.`
     );
   };
 
@@ -199,18 +197,6 @@ export function Footer({
                   }`}
                 >
                   Order Online
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                    isCushion ? 'hover:text-[#A46033]' : 'hover:text-[#E8B85B]'
-                  }`}
-                >
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  Owner Admin
                 </button>
               </li>
             </ul>

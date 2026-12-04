@@ -205,7 +205,7 @@ export function RestaurantDataProvider({ children }: { children: ReactNode }) {
     const client = requireSupabase();
     const redirectTo =
       typeof window !== 'undefined'
-        ? `${window.location.origin}/admin`
+        ? `${window.location.origin}/admin57`
         : undefined;
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
@@ -230,7 +230,7 @@ export function RestaurantDataProvider({ children }: { children: ReactNode }) {
     const client = requireSupabase();
     const redirectTo =
       typeof window !== 'undefined'
-        ? `${window.location.origin}/admin`
+        ? `${window.location.origin}/admin57`
         : undefined;
     const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
       redirectTo,

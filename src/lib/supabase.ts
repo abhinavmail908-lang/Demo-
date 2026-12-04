@@ -15,18 +15,23 @@ const supabaseAnonKey = (
   (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || ''
 ).trim();
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+const isSecretKeyMisconfigured = supabaseAnonKey.startsWith('sb_secret_');
+
+export const isSupabaseConfigured = Boolean(
+  supabaseUrl && supabaseAnonKey && !isSecretKeyMisconfigured
+);
 
 export const supabaseConfigMeta = {
   projectUrl: supabaseUrl,
   projectRef: supabaseUrl.replace(/^https?:\/\//, '').split('.')[0] || 'unknown',
   storageBucket: DEFAULT_STORAGE_BUCKET,
   isConfigured: isSupabaseConfigured,
+  isSecretKeyMisconfigured,
 } as const;
 
 /**
- * Reusable browser Supabase client configured strictly with the public anon key.
- * Never place the service_role key in frontend code or VITE_* variables.
+ * Reusable browser Supabase client configured strictly with the public publishable/anon key.
+ * Never place sb_secret_* or service_role keys in frontend code or VITE_* variables.
  */
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey, {

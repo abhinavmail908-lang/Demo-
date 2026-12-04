@@ -11,7 +11,7 @@ VITE_SUPABASE_URL=https://hgglzaangddxptfkebyn.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-publishable-anon-key
 ```
 
-> **Security Note:** Only use the public **anon / publishable** key in the browser. Never expose the `service_role` key in frontend code or `VITE_*` variables.
+> **Security Note:** Only use the public **Publishable (`sb_publishable_...`)** or **anon** key in `VITE_SUPABASE_ANON_KEY`. Never place `sb_secret_...` or `service_role` keys in frontend code or `VITE_*` variables.
 
 ## 2. Run SQL Migrations in Supabase SQL Editor
 
@@ -31,8 +31,8 @@ VITE_SUPABASE_ANON_KEY=your-supabase-publishable-anon-key
 2. Under **Authentication → URL Configuration**:
    - Set **Site URL** to your Netlify domain (e.g. `https://your-site.netlify.app`).
    - Add **Redirect URLs**:
-     - `http://localhost:3000/admin`
-     - `https://your-site.netlify.app/admin`
+     - `http://localhost:3000/admin57`
+     - `https://your-site.netlify.app/admin57`
      - `https://your-site.netlify.app/*`
 3. Create your owner account in **Authentication → Users → Add user** (or sign in via Google).
 4. Verify or promote an admin user in SQL Editor:
@@ -51,4 +51,4 @@ WHERE email = 'your-owner-email@example.com';
   - `VITE_SUPABASE_URL` = `https://hgglzaangddxptfkebyn.supabase.co`
   - `VITE_SUPABASE_ANON_KEY` = `<your Supabase anon key>`
   - *(Optional)* `VITE_GOOGLE_MAPS_API_KEY` = `<your Maps embed key>`
-- SPA routing (`/* -> /index.html 200`) is already configured in both `netlify.toml` and `public/_redirects` so refreshing `/admin` never produces a 404.
+- SPA routing (`/* -> /index.html 200`) is already configured in both `netlify.toml` and `public/_redirects` so navigating to `/admin57` never produces a 404.

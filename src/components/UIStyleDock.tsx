@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, Cloud, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUp, Cloud, Sparkles } from 'lucide-react';
 import { useUIStyle } from '../context/UIStyleContext';
 
-interface UIStyleDockProps {
-  onOpenAdmin: () => void;
-}
-
-export function UIStyleDock({ onOpenAdmin }: UIStyleDockProps) {
+export function UIStyleDock() {
   const { uiStyle, isCushion, setUIStyle } = useUIStyle();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -28,23 +24,8 @@ export function UIStyleDock({ onOpenAdmin }: UIStyleDockProps) {
     <div
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5"
       role="region"
-      aria-label="Appearance, admin and scroll controls"
+      aria-label="Appearance and scroll controls"
     >
-      {/* Compact Owner Admin Panel Launcher */}
-      <button
-        type="button"
-        onClick={onOpenAdmin}
-        aria-label="Open Restaurant Admin Panel"
-        className={`h-10 px-3 text-xs font-semibold inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-          isCushion
-            ? 'rounded-2xl cushion-btn-soft text-[#1B4332]'
-            : 'rounded-xl bg-[#171412]/90 hover:bg-[#1B4332] text-[#FFF8F2] border border-white/15 shadow-[0_10px_28px_rgba(0,0,0,0.32)] backdrop-blur-md'
-        }`}
-      >
-        <ShieldCheck className="w-3.5 h-3.5 text-[#2D6A4F] sm:text-current" aria-hidden="true" />
-        <span className="hidden sm:inline">Admin</span>
-      </button>
-
       {/* Interactive Theme Switcher: Classic vs Soft Cushion */}
       <div
         role="group"

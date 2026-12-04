@@ -189,21 +189,38 @@ export function AdminLogin({ onBackToSite, isDark }: AdminLoginProps) {
             </p>
           </div>
 
-          {/* Missing Supabase environment variables banner */}
+          {/* Missing or misconfigured Supabase environment variables banner */}
           {!isConfigured && (
             <div className="mb-6 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 p-4 text-xs">
               <div className="flex items-start gap-2.5">
                 <Database className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-semibold text-sky-900 dark:text-sky-200">
-                    Supabase Anon Key Required
+                    {supabaseConfigMeta.isSecretKeyMisconfigured
+                      ? 'Secret Key Blocked for Browser Safety'
+                      : 'Supabase Publishable / Anon Key Required'}
                   </p>
                   <p className="text-sky-800/90 dark:text-sky-300/90 leading-relaxed">
-                    Set <code className="font-mono font-semibold">VITE_SUPABASE_URL</code>{' '}
-                    ({supabaseConfigMeta.projectUrl}) and{' '}
-                    <code className="font-mono font-semibold">VITE_SUPABASE_ANON_KEY</code>{' '}
-                    in your environment or Netlify settings, then run the SQL migrations in{' '}
-                    <code className="font-mono">supabase/migrations/</code>.
+                    {supabaseConfigMeta.isSecretKeyMisconfigured ? (
+                      <>
+                        A private <code className="font-mono font-semibold">sb_secret_*</code>{' '}
+                        key cannot be used in browser code. Replace{' '}
+                        <code className="font-mono font-semibold">VITE_SUPABASE_ANON_KEY</code>{' '}
+                        with your public{' '}
+                        <code className="font-mono font-semibold">sb_publishable_*</code> or{' '}
+                        <code className="font-mono font-semibold">anon</code> key from Supabase
+                        Project Settings → API Keys.
+                      </>
+                    ) : (
+                      <>
+                        Set <code className="font-mono font-semibold">VITE_SUPABASE_URL</code>{' '}
+                        ({supabaseConfigMeta.projectUrl}) and{' '}
+                        <code className="font-mono font-semibold">VITE_SUPABASE_ANON_KEY</code>{' '}
+                        (your <code className="font-mono">sb_publishable_*</code> or{' '}
+                        <code className="font-mono">anon</code> key) in your environment or
+                        Netlify settings.
+                      </>
+                    )}
                   </p>
                 </div>
               </div>

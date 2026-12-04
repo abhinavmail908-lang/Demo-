@@ -31,14 +31,14 @@ function isAdminRouteLocation(): boolean {
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
   return (
-    path === '/admin' ||
-    path.startsWith('/admin/') ||
-    hash === '#/admin' ||
-    hash.startsWith('#/admin/')
+    path === '/admin57' ||
+    path.startsWith('/admin57/') ||
+    hash === '#/admin57' ||
+    hash.startsWith('#/admin57/')
   );
 }
 
-function DemoRestoPublicSite({ onOpenAdmin }: { onOpenAdmin: () => void }) {
+function DemoRestoPublicSite() {
   const { isCushion } = useUIStyle();
   const { publicData } = useRestaurantData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -98,10 +98,9 @@ function DemoRestoPublicSite({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       <Footer
         onSelectCategory={setActiveCategory}
         onOpenOrderModal={() => setOrderModalOpen(true)}
-        onOpenAdmin={onOpenAdmin}
       />
 
-      <UIStyleDock onOpenAdmin={onOpenAdmin} />
+      <UIStyleDock />
 
       <FoodDetailsModal
         dish={selectedDish}
@@ -130,16 +129,6 @@ function AppRouter() {
     };
   }, []);
 
-  const openAdmin = useCallback(() => {
-    try {
-      window.history.pushState({}, '', '/admin');
-    } catch {
-      window.location.hash = '#/admin';
-    }
-    setShowAdmin(true);
-    window.scrollTo({ top: 0 });
-  }, []);
-
   const backToPublicSite = useCallback(() => {
     try {
       window.history.pushState({}, '', '/');
@@ -154,7 +143,7 @@ function AppRouter() {
     return <AdminApp onBackToSite={backToPublicSite} />;
   }
 
-  return <DemoRestoPublicSite onOpenAdmin={openAdmin} />;
+  return <DemoRestoPublicSite />;
 }
 
 export default function App() {
