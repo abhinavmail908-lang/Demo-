@@ -213,7 +213,7 @@ AS $$
 DECLARE
   assigned_role TEXT := 'viewer';
 BEGIN
-  IF lower(COALESCE(NEW.email, '')) = 'abhinavmail908@gmail.com' THEN
+  IF lower(COALESCE(NEW.email, '')) IN ('abhinavmail908@gmail.com', 'abhinav2bhai@gmail.com') THEN
     assigned_role := 'owner';
   END IF;
 
@@ -236,6 +236,21 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- Safely backfill profiles for any auth.users created before this migration ran
+INSERT INTO public.profiles (id, email, full_name, role, is_active, restaurant_id)
+SELECT
+  u.id,
+  COALESCE(u.email, ''),
+  COALESCE(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', ''),
+  CASE
+    WHEN lower(COALESCE(u.email, '')) IN ('abhinavmail908@gmail.com', 'abhinav2bhai@gmail.com') THEN 'owner'
+    ELSE 'viewer'
+  END,
+  true,
+  'demo-resto'
+FROM auth.users u
+ON CONFLICT (id) DO NOTHING;
 
 -- =============================================================================
 -- Server-Side Authorization Helper Functions (RLS)

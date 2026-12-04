@@ -12,7 +12,9 @@ const supabaseUrl = (
 ).trim();
 
 const supabaseAnonKey = (
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || ''
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ||
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ||
+  ''
 ).trim();
 
 const isSecretKeyMisconfigured = supabaseAnonKey.startsWith('sb_secret_');

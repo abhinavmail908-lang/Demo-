@@ -191,10 +191,10 @@ export function AdminLogin({ onBackToSite, isDark }: AdminLoginProps) {
 
           {/* Missing or misconfigured Supabase environment variables banner */}
           {!isConfigured && (
-            <div className="mb-6 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 p-4 text-xs">
-              <div className="flex items-start gap-2.5">
+            <div className="mb-6 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 p-4 text-xs overflow-hidden">
+              <div className="flex items-start gap-2.5 min-w-0">
                 <Database className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
-                <div className="space-y-1">
+                <div className="space-y-1 min-w-0 flex-1 break-words">
                   <p className="font-semibold text-sky-900 dark:text-sky-200">
                     {supabaseConfigMeta.isSecretKeyMisconfigured
                       ? 'Secret Key Blocked for Browser Safety'
@@ -205,20 +205,21 @@ export function AdminLogin({ onBackToSite, isDark }: AdminLoginProps) {
                       <>
                         A private <code className="font-mono font-semibold">sb_secret_*</code>{' '}
                         key cannot be used in browser code. Replace{' '}
-                        <code className="font-mono font-semibold">VITE_SUPABASE_ANON_KEY</code>{' '}
+                        <code className="font-mono font-semibold break-all">VITE_SUPABASE_ANON_KEY</code>{' '}
                         with your public{' '}
                         <code className="font-mono font-semibold">sb_publishable_*</code> or{' '}
                         <code className="font-mono font-semibold">anon</code> key from Supabase
-                        Project Settings → API Keys.
+                        Project Settings → API Keys, then trigger a new Netlify deploy.
                       </>
                     ) : (
                       <>
-                        Set <code className="font-mono font-semibold">VITE_SUPABASE_URL</code>{' '}
-                        ({supabaseConfigMeta.projectUrl}) and{' '}
-                        <code className="font-mono font-semibold">VITE_SUPABASE_ANON_KEY</code>{' '}
-                        (your <code className="font-mono">sb_publishable_*</code> or{' '}
-                        <code className="font-mono">anon</code> key) in your environment or
-                        Netlify settings.
+                        In Netlify → <strong>Environment variables</strong>, add{' '}
+                        <code className="font-mono font-semibold break-all">VITE_SUPABASE_ANON_KEY</code>{' '}
+                        (or <code className="font-mono font-semibold break-all">VITE_SUPABASE_PUBLISHABLE_KEY</code>)
+                        with your Supabase <code className="font-mono">sb_publishable_*</code> or{' '}
+                        <code className="font-mono">anon</code> public key for{' '}
+                        <span className="font-mono break-all">{supabaseConfigMeta.projectUrl}</span>,
+                        then click <strong>Trigger deploy</strong>.
                       </>
                     )}
                   </p>
