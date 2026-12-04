@@ -12,3 +12,6 @@ coverage/
 .supabase/
 supabase/.temp/
 .netlify/
+bun.lock
+bun.lockb
+
